@@ -1,4 +1,4 @@
-﻿using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
 using FMOD;
 using FMOD.Studio;
 using FMODUnity;
@@ -386,7 +386,7 @@ namespace Fulda1989
                     if (readyRack.transform.GetComponent<LEO2A4_140AmmoVisualScaler>() == null)
                         readyRack.gameObject.AddComponent<LEO2A4_140AmmoVisualScaler>();
 
-                    MelonLogger.Msg($"[LEO2A4(140) RACKS] Registered {slots.Count} ready-rack slots from bustle markers.");
+                    // MelonLogger.Msg($"[LEO2A4(140) RACKS] Registered {slots.Count} ready-rack slots from bustle markers.");
                 }
                 }
                 else
@@ -486,7 +486,7 @@ namespace Fulda1989
                 }
                 else
                 {
-                    MelonLogger.Warning("[LEO2A4(140)] Could not find the ammo door start transform.");
+                    // MelonLogger.Warning("[LEO2A4(140)] Could not find the ammo door start transform.");
                 }
 
                 if (doorPart != null && doorPart.EndTransform != null)
@@ -569,7 +569,7 @@ namespace Fulda1989
                         loadout_manager._totalAmmoTypes = 2;
                         loadout_manager.RegisterAllBallistics();
 
-                        MelonLogger.Msg("[LEO2A4(140) AMMO] Registered XM33 APFSDS and XM16 HEAT.");
+                        // MelonLogger.Msg("[LEO2A4(140) AMMO] Registered XM33 APFSDS and XM16 HEAT.");
                     }
                 }
 
@@ -717,7 +717,7 @@ namespace Fulda1989
 
                             loadout_manager.RegisterAllBallistics();
 
-                            MelonLogger.Msg($"[LEO2A4(140) AMMO] Spawned ready rack: {readyAp} XM33 APFSDS, {readyHeat} XM16 HEAT, {readyCapacity} total.");
+                            // MelonLogger.Msg($"[LEO2A4(140) AMMO] Spawned ready rack: {readyAp} XM33 APFSDS, {readyHeat} XM16 HEAT, {readyCapacity} total.");
                         }
                         catch (System.Exception ex)
                         {
@@ -793,12 +793,12 @@ namespace Fulda1989
                     }
                     else
                     {
-                        MelonLogger.Warning("[NPzK-140] ---TURRET SCRIPTS--- has no AimablePlatform!");
+                        // MelonLogger.Warning("[NPzK-140] ---TURRET SCRIPTS--- has no AimablePlatform!");
                     }
                 }
                 else
                 {
-                    MelonLogger.Warning("[NPzK-140] Could not find ---TURRET SCRIPTS---!");
+                    // MelonLogger.Warning("[NPzK-140] Could not find ---TURRET SCRIPTS---!");
                 }
 
                 UnitAI ai = vic.GetComponentInChildren<UnitAI>();
@@ -837,7 +837,7 @@ namespace Fulda1989
             Transform kwsColliderRoot = kwsGun.transform.Find("barrel collider");
             if (kwsColliderRoot == null)
             {
-                MelonLogger.Warning("[LEO2A4(140) GUN] KWS gun has no 'barrel collider' transform.");
+                // MelonLogger.Warning("[LEO2A4(140) GUN] KWS gun has no 'barrel collider' transform.");
                 return;
             }
 
@@ -846,7 +846,7 @@ namespace Fulda1989
                 barrelCollider = kwsColliderRoot.GetComponentInChildren<Collider>(true);
             if (barrelCollider == null)
             {
-                MelonLogger.Warning("[LEO2A4(140) GUN] KWS 'barrel collider' has no collider.");
+                // MelonLogger.Warning("[LEO2A4(140) GUN] KWS 'barrel collider' has no collider.");
                 return;
             }
 
@@ -920,7 +920,7 @@ namespace Fulda1989
             if (vanillaBarrel != null)
                 GameObject.Destroy(vanillaBarrel.gameObject);
 
-            MelonLogger.Msg("[LEO2A4(140) GUN] BarrelHitZone on KWS barrel collider; stock gun barrel removed.");
+            // MelonLogger.Msg("[LEO2A4(140) GUN] BarrelHitZone on KWS barrel collider; stock gun barrel removed.");
         }
 
         static void WireKwsAutoloaderArm(GameObject vicGo, AmmoFeed feed)
@@ -995,7 +995,7 @@ namespace Fulda1989
             feed.Autoloader = loader;
             loader.Destroyed += feed.AutoloaderDestroyed;
 
-            MelonLogger.Msg("[LEO2A4(140)] T-72 autoloader arm parented to turret and bound to AmmoFeed.");
+            // MelonLogger.Msg("[LEO2A4(140)] T-72 autoloader arm parented to turret and bound to AmmoFeed.");
         }
 
         static void RemoveLoaderFromCrew(Vehicle vic, AmmoFeed feed)
@@ -1115,7 +1115,7 @@ namespace Fulda1989
         {
             if (turretMaterial == null)
             {
-                MelonLogger.Warning("[LEO2A4(140)] Could not find LEO2_co on donor turret common parts.");
+                // MelonLogger.Warning("[LEO2A4(140)] Could not find LEO2_co on donor turret common parts.");
                 return;
             }
 
@@ -1155,18 +1155,26 @@ namespace Fulda1989
             Transform hullRoot = Find2A4ArmourRoot(vic, "LEO2A4 HULL COLLIDERS");
 
             if (turretRoot == null)
-                MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 TURRET COLLIDERS.");
+            {
+                // MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 TURRET COLLIDERS.");
+            }
 
             if (gunRoot == null)
-                MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 GUN COLLIDERS.");
+            {
+                // MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 GUN COLLIDERS.");
+            }
 
             if (hullRoot == null)
-                MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 HULL COLLIDERS.");
+            {
+                // MelonLogger.Warning("[LEO2A4 ARMOUR] Could not find LEO2A4 HULL COLLIDERS.");
+            }
 
             Material eberAarMaterial = ctechAarMaterial;
 
             if (eberAarMaterial == null)
-                MelonLogger.Warning("[LEO2A4 ARMOUR] C-Tech AAR material unavailable; armour conversion will continue without changing AAR materials.");
+            {
+                // MelonLogger.Warning("[LEO2A4 ARMOUR] C-Tech AAR material unavailable; armour conversion will continue without changing AAR materials.");
+            }
 
             int updated = 0;
 
@@ -1199,12 +1207,18 @@ namespace Fulda1989
             ApplyCtechAtPath(hullRoot, "LEO2_armour_hull/front right array", eberAarMaterial, ref updated);
         }
 
-        private static Transform Find2A4ArmourRoot(Vehicle vic, string rootName)
+        private static bool IsLeo2A4ColliderRootName(string transformName, string colliderSuffix)
+        {
+            return transformName == colliderSuffix
+                || transformName.EndsWith(colliderSuffix, System.StringComparison.Ordinal);
+        }
+
+        private static Transform Find2A4ArmourRoot(Vehicle vic, string colliderSuffix)
         {
             // Check the vehicle hierarchy first.
             foreach (Transform candidate in vic.GetComponentsInChildren<Transform>(true))
             {
-                if (candidate.name == rootName)
+                if (IsLeo2A4ColliderRootName(candidate.name, colliderSuffix))
                     return candidate;
             }
 
@@ -1224,7 +1238,7 @@ namespace Fulda1989
 
                 foreach (Transform candidate in follow.GetComponentsInChildren<Transform>(true))
                 {
-                    if (candidate.name == rootName)
+                    if (IsLeo2A4ColliderRootName(candidate.name, colliderSuffix))
                         return candidate;
                 }
             }
@@ -1273,7 +1287,7 @@ namespace Fulda1989
 
             if (targets.Count == 0)
             {
-                MelonLogger.Warning($"[LEO2A4 ARMOUR] No object matched '{root.name}/{relativePath}'.");
+                // MelonLogger.Warning($"[LEO2A4 ARMOUR] No object matched '{root.name}/{relativePath}'.");
                 return;
             }
 
@@ -1283,7 +1297,7 @@ namespace Fulda1989
 
                 if (armor == null)
                 {
-                    MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no VariableArmor component.");
+                    // MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no VariableArmor component.");
                     continue;
                 }
 
@@ -1302,7 +1316,7 @@ namespace Fulda1989
                 }
                 else if (aar == null)
                 {
-                    MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no AarVisual component.");
+                    // MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no AarVisual component.");
                 }
 
                 updated++;
@@ -1357,7 +1371,7 @@ namespace Fulda1989
             }
             else
             {
-                MelonLogger.Warning("[LEO2A4(140) GUN] KWS 'barrel collider' prefab missing; skipped barrel armour/destructible setup.");
+                // MelonLogger.Warning("[LEO2A4(140) GUN] KWS 'barrel collider' prefab missing; skipped barrel armour/destructible setup.");
             }
 
             Transform kwsarmourmesh = LEO2A4_Assets.full140.transform.Find("turret/internal walls");
@@ -1457,7 +1471,7 @@ namespace Fulda1989
             panels = Named(vic, "blowoff panel");
             if (panels.Count == 0)
             {
-            MelonLogger.Warning("[LEO2A4(140)] Could not find 'blowoff panel'.");
+            // MelonLogger.Warning("[LEO2A4(140)] Could not find 'blowoff panel'.");
             return;
             }
             panels.RemoveAll(panel =>
@@ -1577,7 +1591,7 @@ namespace Fulda1989
             }
             if (markers.Count == 0)
             {
-            MelonLogger.Warning("[LEO2A4(140)] Could not find a blowout panel marker.");
+            // MelonLogger.Warning("[LEO2A4(140)] Could not find a blowout panel marker.");
             return;
             }
             foreach (Transform marker in markers)
@@ -1678,9 +1692,13 @@ namespace Fulda1989
             }
             }
             if (addedExits == 0 && addedParticles == 0)
-            MelonLogger.Warning($"[LEO2A4(140)] '{marker.name}' was duplicated, but nothing was playing an effect from it.");
+            {
+                // MelonLogger.Warning($"[LEO2A4(140)] '{marker.name}' was duplicated, but nothing was playing an effect from it.");
+            }
             else
-            MelonLogger.Msg($"[LEO2A4(140)] Wired a second blowout effect from '{marker.name}' ({addedExits} exit(s), {addedParticles} particle slot(s)).");
+            {
+                // MelonLogger.Msg($"[LEO2A4(140)] Wired a second blowout effect from '{marker.name}' ({addedExits} exit(s), {addedParticles} particle slot(s)).");
+            }
             }
         private static int AssignCopiedEffects<T>(T[] current, T[] originals, T[] copies, System.Action<T[]> assign) where T : UnityEngine.Object
             {if (current == null || originals == null || copies == null)
