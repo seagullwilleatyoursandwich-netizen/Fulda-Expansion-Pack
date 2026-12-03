@@ -5,7 +5,10 @@ using GHPC;
 using GHPC.Equipment.Optics;
 using GHPC.Weapons;
 using GHPC.Thermals;
+using GHPC.Weaponry;
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using GHPC.Effects;
 
 namespace Fulda1989
@@ -37,6 +40,31 @@ namespace Fulda1989
             "t64_menu",
             "leo2_menu"
         };
+
+        public static bool ShouldSkipVehicleConvert()
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            if (!scene.IsValid())
+                return false;
+
+            string name = scene.name;
+            if (string.Equals(name, "TR01_showcase", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            foreach (string menu in MenuScreens)
+            {
+                if (string.Equals(name, menu, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            foreach (string menu in MenuScreensWithLoader)
+            {
+                if (string.Equals(name, menu, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            return false;
+        }
 
         public static void CacheAmmo(AmmoType ammo)
         {
@@ -133,14 +161,16 @@ namespace Fulda1989
 
         public static UsableOptic GetDayOptic(FireControlSystem fcs)
         {
-            if (fcs.MainOptic.slot.IsLinkedNightSight)
+            if (fcs == null || fcs.MainOptic == null || fcs.MainOptic.slot == null)
+                return null;
+
+            if (fcs.MainOptic.slot.IsLinkedNightSight
+                && fcs.MainOptic.slot.LinkedDaySight != null)
             {
                 return fcs.MainOptic.slot.LinkedDaySight.PairedOptic;
             }
-            else
-            {
-                return fcs.MainOptic;
-            }
+
+            return fcs.MainOptic;
         }
 
         public static void EmptyRack(GHPC.Weapons.AmmoRack rack)
