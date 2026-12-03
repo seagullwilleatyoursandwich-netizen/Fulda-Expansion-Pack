@@ -16,14 +16,14 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(Mod), "Fulda Expansion Pack [Modernisation Effort - PART 1]", "1.5.2", "ZironTheDerg + The Fulda Team")]
+[assembly: MelonInfo(typeof(Mod), "Fulda Expansion Pack [Modernisation Effort - PART 1]", "1.5.2A", "ZironTheDerg + The Fulda Team")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 
 namespace Fulda1989
 {
     public class Mod : MelonMod
     {
-        internal const string MelonCategoryId = "Fulda 1989 | Expansion Pack";
+        internal const string MelonCategoryId = "Fulda Expansion Pack";
 
         private static ModuleManager module_manager;
         internal static Vehicle[] vics;
@@ -55,6 +55,9 @@ namespace Fulda1989
             FailRateSystem.Config(cfg);
             T64AV.Config(cfg);
             T64BV.Config(cfg);
+            // PART 1: T-55AMV / T-62MV not ready yet, you can enable these if you feel like it but theres nothing for you here, promise.
+            // T55AMV.Config(cfg);
+            // T62MV.Config(cfg);
             M60ERA.Config(cfg);
             BMP2D.Config(cfg);
             LEO2A4.Config(cfg);
