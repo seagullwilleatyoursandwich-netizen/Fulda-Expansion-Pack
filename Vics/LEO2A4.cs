@@ -1,4 +1,4 @@
-﻿using GHPC;
+using GHPC;
 using GHPC.State;
 using GHPC.Utility;
 using GHPC.Vehicle;
@@ -146,7 +146,7 @@ namespace Fulda1989
         private static readonly FieldInfo f_ammoRackLocation = typeof(GHPC.Weapons.AmmoRack).GetField("Location", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         private static readonly FieldInfo f_canPopTurret = typeof(GHPC.Weapons.AmmoRack).GetField("CanPopTurret", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
-        private static void EnableTurretToss(Vehicle vic, LoadoutManager loadoutManager)
+        internal static void EnableTurretToss(Vehicle vic, LoadoutManager loadoutManager)
         {
             VehicleInfo info = vic.GetComponent<VehicleInfo>();
             if (info == null)
@@ -162,7 +162,7 @@ namespace Fulda1989
                     turret.PoppedTurretColliders = turretObject.GetComponentsInChildren<Collider>(true);
                 }
 
-                MelonLogger.Msg($"[LEO2A4] Ammo detonations toss the turret. Pop colliders={turret.PoppedTurretColliders.Length}.");
+                // MelonLogger.Msg($"[LEO2A4] Ammo detonations toss the turret. Pop colliders={turret.PoppedTurretColliders.Length}.");
             }
 
             if (loadoutManager != null && loadoutManager.RackLoadouts != null && f_ammoRackLocation != null && f_canPopTurret != null)
@@ -243,12 +243,18 @@ namespace Fulda1989
 
         }
 
-        private static Transform Find2A4ArmourRoot(Vehicle vic, string rootName)
+        private static bool IsLeo2A4ColliderRootName(string transformName, string colliderSuffix)
+        {
+            return transformName == colliderSuffix
+                || transformName.EndsWith(colliderSuffix, System.StringComparison.Ordinal);
+        }
+
+        private static Transform Find2A4ArmourRoot(Vehicle vic, string colliderSuffix)
         {
             // Check the vehicle hierarchy first.
             foreach (Transform candidate in vic.GetComponentsInChildren<Transform>(true))
             {
-                if (candidate.name == rootName)
+                if (IsLeo2A4ColliderRootName(candidate.name, colliderSuffix))
                     return candidate;
             }
 
@@ -268,7 +274,7 @@ namespace Fulda1989
 
                 foreach (Transform candidate in follow.GetComponentsInChildren<Transform>(true))
                 {
-                    if (candidate.name == rootName)
+                    if (IsLeo2A4ColliderRootName(candidate.name, colliderSuffix))
                         return candidate;
                 }
             }
@@ -317,7 +323,7 @@ namespace Fulda1989
 
             if (targets.Count == 0)
             {
-                MelonLogger.Warning($"[LEO2A4 ARMOUR] No object matched '{root.name}/{relativePath}'.");
+                // MelonLogger.Warning($"[LEO2A4 ARMOUR] No object matched '{root.name}/{relativePath}'.");
                 return;
             }
 
@@ -327,7 +333,7 @@ namespace Fulda1989
 
                 if (armor == null)
                 {
-                    MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no VariableArmor component.");
+                    // MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no VariableArmor component.");
                     continue;
                 }
 
@@ -346,7 +352,7 @@ namespace Fulda1989
                 }
                 else if (aar == null)
                 {
-                    MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no AarVisual component.");
+                    // MelonLogger.Warning($"[LEO2A4 ARMOUR] '{target.name}' has no AarVisual component.");
                 }
 
                 updated++;
