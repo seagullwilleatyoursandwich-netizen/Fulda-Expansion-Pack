@@ -39,9 +39,7 @@ namespace Fulda1989.Missions
 
         public string ResolveSourceFlexAssetName()
         {
-            return string.IsNullOrEmpty(SourceFlexAssetName)
-                ? FuldaTrainingRangeMissions.DefaultLeo2SourceFlexAssetName
-                : SourceFlexAssetName;
+            return string.IsNullOrEmpty(SourceFlexAssetName) ? FuldaTrainingRangeMissions.DefaultLeo2SourceFlexAssetName : SourceFlexAssetName;
         }
     }
     public static class FuldaNpzk140TrainingRangeConfig
@@ -74,7 +72,7 @@ The Bundeswehr will record and review your performance for future endeavors.",
             {
                 ("T55A", "T80B"),
                 ("BMP1", "T72M1"),
-                ("BTR60PB", "T64B")
+                ("BTR60PB", "T64BV_1988")
             },
             BlueVictoryMessage = "You have completed the NPzK-140 training range.",
             FuldaFlexAssetName = "TR01_LEO2A4_140_Range_Fulda",
@@ -96,7 +94,7 @@ Utilise both the 120 mm main gun and the roof-mounted Rh202 autocannon to your h
 
 General guide:
 
-Use Ctrl + E to dump lead on the Leopard 2KA2 and 2KA3 respectively, as they automatically apply lead indefinitely once a lase is successful.
+Use Ctrl + E to dump lead on the Leopard 2KA2 and 2KA3, as they automatically apply lead indefinitely once a lase is successful until the gunner dumps it.
 The Rh202 RCWS unit is effective but fragile, it is most effectively used in defilade as a peeking tool for spotting units, and disabling the optics or critical parts of enemy vehicles.
 
 HEAT is a multi-purpose shell with some anti-armour use against older or lighter vehicles. DM12 is the weakest, DM12A1 is in-between, and DM12A1K is an experimental HEAT shell with better penetration but worse flight performance.
@@ -106,7 +104,7 @@ FCS notes:
 
 The base Leopard 2K utilises the original EMES-12 you can find on the Leopard 1A4; they behave identically.
 The Leopard 2KA1 'Vogel' utilises EMES-12K, which is EMES-12 with an added laser rangefinder, in addition to having thermal imaging albeit at poor quality, and point stabilisation like the main Leopard 2 line.
-The Leopard 2KA2 'Falke' and Leopard 2KA3 'Adler' receive the best fire control systems available. They get automatic lead on lase, which can be dumped by pressing Ctrl + E if needed. Both come with dual-axis point stabilisation, and their Rh202 roof cannons receive a laser rangefinder (2KA2 and 2KA3) and thermal sight (2KA3 only), respectively.",
+The Leopard 2KA2 'Falke' and Leopard 2KA3 'Adler' receive the best fire control systems available. They get automatic lead on lase and both come with dual-axis point stabilisation, their Rh202 roof cannons receive a laser rangefinder (2KA2 and 2KA3) and thermal sight (2KA3 only), respectively.",
             PlayerUnitKey = "LEO2K",
             PlayerVehicleSourceKeys = new[] { "LEO2A3" },
             EnemyUnitSwaps = new[]
@@ -118,6 +116,38 @@ The Leopard 2KA2 'Falke' and Leopard 2KA3 'Adler' receive the best fire control 
             BlueVictoryMessage = "You have completed the Leopard 2K training range.",
             FuldaFlexAssetName = "TR01_LEO2K_Range_Fulda",
             LogLabel = "Leopard 2K",
+        };
+    }
+
+    public static class FuldaLeo2A4TrainingRangeConfig
+    {
+        public static readonly FuldaTrainingRangeMissionDefinition Definition = new FuldaTrainingRangeMissionDefinition
+        {
+            PatchEnabled = () => LEO2A4.PatchEnabled,
+            Enabled = true,
+            MissionTitle = "Leopard 2A4 (1988) Training Range",
+            Debrief =
+@"You've been issued a 6th-batch Leopard 2A4 (1988) for range qualification at Grafenwoehr.
+
+This is the standalone C-Tech configuration: improved hull and turret composite arrays, DM33 APFSDS as the primary sabot loadout.
+
+General guide:
+
+The 2A4 handles like a production Leopard 2 without the experimental 2K roof suite or 140 mm trials hardware—manual loading, familiar EMES-family sights, and the standard Rh120 L/44 paired with DM33 for long-range armour work.
+Use APFSDS against MBTs and HEAT against lighter protected vehicles.
+
+OPFOR on this layout uses upgraded stand-ins in place of the stock targets (T-72, BMP-2, and T-62 type substitutions).",
+            PlayerUnitKey = FuldaStandaloneRegistrations.Leo2A4,
+            PlayerVehicleSourceKeys = new[] { "LEO2A3" },
+            EnemyUnitSwaps = new[]
+            {
+                ("T55A", "T72M1"),
+                ("BMP1", "BMP2"),
+                ("BTR60PB", "T62"),
+            },
+            BlueVictoryMessage = "You have completed the Leopard 2A4 (1988) training range.",
+            FuldaFlexAssetName = "TR01_LEO2A4_Range_Fulda",
+            LogLabel = "Leopard 2A4 (1988)",
         };
     }
 
@@ -135,8 +165,7 @@ Engage NATO stand-ins across the layout. Pick a **night** time option in mission
 
 General guide:
 
-The T-64BV obr.1988 carries Kontakt-1 ERA and the Agava Gen-1 thermal channel on the night sight; Agava does not have multiple magnification modes and has undesirable quality, 
-but its nightfighting capability is still vastly superior compared to the IR spotlight system.
+The T-64BV obr.1988 carries Kontakt-1 ERA and the Agava Gen-1 thermal channel on the night sight; Agava does not have multiple magnification modes and has undesirable quality, but its nightfighting capability is still vastly superior compared to the IR spotlight system.
 Use the day sight for long-range daylight work; switch to the thermal channel after dusk or under overcast.
 APFSDS is your primary anti-armour loadout. HEAT remains useful against lighter armour and soft targets at closer range.
 
@@ -165,6 +194,7 @@ You can expect OPFOR on this range to be M1 Abrams and Marder 1A2 in place of th
         {
             FuldaNpzk140TrainingRangeConfig.Definition,
             FuldaLeo2KTrainingRangeConfig.Definition,
+            FuldaLeo2A4TrainingRangeConfig.Definition,
             FuldaT64Bv1988TrainingRangeConfig.Definition,
         };
 
