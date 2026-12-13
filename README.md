@@ -89,10 +89,10 @@ The T-64BV and B1V both receive access to Agava-1 Thermal Imagers by default, mu
 (BMP-2M-E 'Ekrany' for reference, only spawns if you have Pact Increased Lethality installed and the right modifications enabled, needs kornets and applique enabled for this to appear.): 
 <img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/6eb95962-b596-42df-8d77-55a0bbcfeb0b" />
 
-- # T-55AMV & T-62MV (IN-DEVELOPMENT)
+- # T-55AMV & T-62MV (COMPLETE!)
 - The USSR's aging tanks' mid 80's upgrade packages, complete with Kontakt-1 ERA!
-<img width="925" height="596" alt="image" src="https://github.com/user-attachments/assets/64df9592-8c11-451e-9c46-4e3ed315b792" />
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/06bda0b0-3ab9-4b1a-b5f8-65bea862bb82" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/02d64b0d-8904-4818-aa90-749d4e0bcf6a" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/01599bfe-f094-4766-a4a8-2266e11c732d" />
 
 - # Object 292 + T-80-152 obr.1994 - Sunset and Daybreak (IN-DEVELOPMENT)
 - The USSR's 152mm monster.
