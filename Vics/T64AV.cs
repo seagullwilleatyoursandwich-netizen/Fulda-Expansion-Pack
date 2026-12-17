@@ -202,7 +202,7 @@ namespace Fulda1989
 
                         hull_misc.localPosition = new Vector3(-0.06f, 0.39f, -0.785f);
                         hull_misc.localEulerAngles = new Vector3(0f, 90f, 0f);
-                        hull_misc.localScale = new Vector3(0.12f, 0.12f, 0.12f);
+                        hull_misc.localScale = new Vector3(12f, 12f, 12f);
 
                         hull_misc.SetParent(hull_late_follow);
                     }
@@ -215,7 +215,7 @@ namespace Fulda1989
 
                         era_turret.localPosition = new Vector3(-0.075f, -0.25f, -0.24f);
                         era_turret.localEulerAngles = new Vector3(0f, 90f, 0f);
-                        era_turret.localScale = new Vector3(0.12f, 0.12f, 0.12f);
+                        era_turret.localScale = new Vector3(12f, 12f, 12f);
 
                         Transform turret_late_follow = turret.transform.GetComponent<LateFollowTarget>()._lateFollowers[0].transform;
                         era_turret.SetParent(turret_late_follow);
